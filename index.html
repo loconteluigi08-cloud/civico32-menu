@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="it" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>CIVICO32 • Menu Digitale | Pub • Burger • Drink & Food — Ariano Irpino</title>
+  <meta name="description" content="Menu digitale ufficiale di CIVICO32 - Pub, Burger, Drink & Food. Via Tribunali 32, Ariano Irpino (AV)." />
+
+  <!-- Google Fonts: Cinzel, Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- QRCode.js for instant QR Code generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            display: ['"Cinzel"', 'serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#09090b',
+              900: '#101014',
+              850: '#16161c',
+              800: '#1e1e26',
+              700: '#2a2a35',
+            },
+            amberGold: {
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#d97706',
+              600: '#b45309',
+            }
+          },
+          boxShadow: {
+            'gold-glow': '0 0 25px -5px rgba(251, 191, 36, 0.25)',
+            'card': '0 10px 30px -10px rgba(0, 0, 0, 0.6)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar hiding for sticky horizontal category bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle noise / grain luxury background texture */
+    body {
+      background-color: #09090b;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(217, 119, 6, 0.13) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(251, 191, 36, 0.05) 0%, transparent 40%);
+      color: #f4f4f5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Glassmorphism utility */
+    .glass-panel {
+      background: rgba(22, 22, 28, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.14);
+    }
+
+    .glass-header {
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.18);
+    }
+
+    /* Smooth modal animation */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-modal {
+      animation: fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Gold shimmer border on featured items */
+    .featured-card {
+      background: linear-gradient(145deg, rgba(28, 25, 23, 0.92), rgba(16, 16, 20, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.32);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-200 pb-28">
+
+  <!-- ==================== TOP UTILITY BAR ==================== -->
+  <div class="bg-zinc-950/90 border-b border-amber-500/15 px-4 py-2 text-xs text-zinc-400">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 truncate">
+        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+        <span class="truncate">Via Tribunali 32, Ariano Irpino (AV)</span>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="inline-flex items-center gap-1 text-amber-300/90 font-medium">
+          <i data-lucide="utensils" class="w-3 h-3"></i>
+          <span data-i18n="coverBadge">Coperto € 1,50</span>
+        </span>
+        <!-- Language Toggle IT / EN -->
+        <button
+          id="langToggleBtn"
+          onclick="toggleLanguage()"
+          class="px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 font-semibold text-[11px] tracking-wider hover:bg-amber-500/20 transition cursor-pointer"
+          aria-label="Cambia lingua / Switch language"
+        >
+          IT / EN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HERO & BRAND IDENTITY ==================== -->
+  <header class="relative pt-7 pb-6 px-4 overflow-hidden">
+    <div class="max-w-3xl mx-auto text-center relative z-10">
+      <!-- Decorative Crown / Emblem -->
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400/20 to-amber-600/5 border border-amber-400/35 shadow-gold-glow mb-3">
+        <span class="font-display font-extrabold text-xl text-amber-400 tracking-tighter">32</span>
+      </div>
+
+      <!-- Main Brand Title -->
+      <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-[0.14em] text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200 drop-shadow-sm">
+        CIVICO32
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="mt-1.5 text-xs sm:text-sm font-semibold tracking-[0.26em] text-zinc-300 uppercase">
+        PUB &bull; BURGER &bull; DRINK &amp; FOOD
+      </p>
+
+      <p class="mt-2 text-xs text-zinc-400 font-serif italic" data-i18n="welcomeSubtitle">
+        Benvenuti nel cuore di Ariano Irpino — Selezione Gourmet &amp; Mixology
+      </p>
+
+      <!-- Action Pills: Call, Allergens, QR Code -->
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+        <a
+          href="tel:3271737644"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 hover:from-amber-400 hover:to-amber-500 active:scale-95 transition"
+        >
+          <i data-lucide="phone-call" class="w-4 h-4"></i>
+          <span data-i18n="callBtn">Chiama • 327 1737644</span>
+        </a>
+
+        <button
+          onclick="openModal('allergenModal')"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-panel text-amber-300 font-semibold text-xs sm:text-sm hover:border-amber-400/50 active:scale-95 transition cursor-pointer"
+        >
+          <i data-lucide="shield-alert" class="w-4 h-4 text-amber-400"></i>
+          <span data-i18n="allergenBtn">Info Allergeni</span>
+        </button>
+
+        <button
+          onclick="openModal('qrModal')"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl glass-panel text-zinc-200 font-medium text-xs sm:text-sm hover:border-amber-400/50 active:scale-95 transition cursor-pointer"
+          title="Mostra o scarica il QR Code del menu"
+        >
+          <i data-lucide="qr-code" class="w-4 h-4 text-amber-400"></i>
+          <span data-i18n="qrBtn">QR Tavolo</span>
+        </button>
+      </div>
+
+      <!-- Instant Search Bar -->
+      <div class="mt-5 max-w-xl mx-auto relative">
+        <div class="relative flex items-center">
+          <i data-lucide="search" class="w-4 h-4 text-amber-400/80 absolute left-4 pointer-events-none"></i>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="Cerca panino, ingrediente, birra, gin o vino..."
+            data-i18n-placeholder="searchPlaceholder"
+            class="w-full pl-11 pr-10 py-3 rounded-2xl bg-zinc-900/90 border border-zinc-800 focus:border-amber-400/60 focus:ring-2 focus:ring-amber-400/15 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition"
+          />
+          <button
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            class="hidden absolute right-3 p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition cursor-pointer"
+            aria-label="Cancella ricerca"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STICKY CATEGORY NAVIGATION ==================== -->
+  <nav id="stickyNav" class="sticky top-0 z-30 glass-header py-2.5 px-3 shadow-xl">
+    <div class="max-w-3xl mx-auto">
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN MENU CONTENT ==================== -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 pt-6 space-y-10" id="menuContainer">
+    <!-- Sections rendered dynamically via JS -->
+  </main>
+
+  <!-- Empty Search State -->
+  <div id="emptySearchState" class="hidden max-w-md mx-auto px-6 py-16 text-center">
+    <div class="w-14 h-14 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mx-auto mb-4 text-amber-400">
+      <i data-lucide="search-x" class="w-7 h-7"></i>
+    </div>
+    <h3 class="font-serif text-xl font-bold text-zinc-100" data-i18n="noResultsTitle">Nessun risultato trovato</h3>
+    <p class="mt-1.5 text-sm text-zinc-400" data-i18n="noResultsDesc">
+      Prova a cercare un altro ingrediente, piatto o bevanda (es. "Provola", "Gin Mare", "Aglianico").
+    </p>
+    <button
+      onclick="clearSearch()"
+      class="mt-5 px-5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 text-sm font-semibold hover:bg-amber-500/25 transition cursor-pointer"
+      data-i18n="resetSearchBtn"
+    >
+      Mostra tutto il menu
+    </button>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="max-w-3xl w-full mx-auto px-4 mt-14 pt-8 border-t border-zinc-800/80 text-center text-xs text-zinc-500 space-y-2">
+    <div class="font-display text-base font-bold tracking-widest text-amber-400/90">CIVICO32</div>
+    <p>PUB &bull; BURGER &bull; DRINK &amp; FOOD</p>
+    <p>Via Tribunali 32, 83031 Ariano Irpino (AV) &bull; Tel. <a href="tel:3271737644" class="text-zinc-300 underline decoration-amber-500/40">327 1737644</a></p>
+    <p class="text-amber-400/80 font-medium pt-1" data-i18n="footerCover">Coperto € 1,50 a persona</p>
+    <button onclick="openModal('allergenModal')" class="text-zinc-400 hover:text-amber-300 underline underline-offset-4 pt-1 inline-block cursor-pointer" data-i18n="footerAllergenLink">
+      Consulta Informativa Allergeni &amp; Celiachia
+    </button>
+  </footer>
+
+  <!-- ==================== FLOATING "IL MIO TAVOLO" BAR ==================== -->
+  <div
+    id="floatingCartBar"
+    class="fixed bottom-4 inset-x-0 z-40 px-4 pointer-events-none transition-all duration-300 translate-y-24 opacity-0"
+  >
+    <div class="max-w-3xl mx-auto pointer-events-auto">
+      <button
+        onclick="openModal('tableOrderModal')"
+        class="w-full flex items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-zinc-950 shadow-2xl shadow-amber-500/30 hover:brightness-105 active:scale-[0.99] transition cursor-pointer"
+      >
+        <div class="flex items-center gap-3">
+          <span id="cartCountBadge" class="w-8 h-8 rounded-xl bg-zinc-950 text-amber-400 font-extrabold text-sm flex items-center justify-center shadow-inner">
+            0
+          </span>
+          <div class="text-left">
+            <div class="font-extrabold text-sm leading-tight" data-i18n="myTableBtn">Il Mio Tavolo</div>
+            <div class="text-[11px] font-semibold text-zinc-900/80" data-i18n="myTableSub">Tocca per mostrare al cameriere</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="cartTotalPreview" class="font-extrabold text-base sm:text-lg tracking-tight">€ 0,00</span>
+          <i data-lucide="chevron-up" class="w-5 h-5"></i>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toastBanner"
+    class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-zinc-900/95 border border-amber-400/40 text-amber-200 text-xs font-semibold shadow-2xl flex items-center gap-2 pointer-events-none opacity-0 transition-opacity duration-200"
+  >
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i>
+    <span id="toastMessage">Aggiunto al tavolo</span>
+  </div>
+
+  <!-- ==================== MODAL 1: INFORMATIVA ALLERGENI & CELIACHIA ==================== -->
+  <div id="allergenModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'allergenModal')">
+    <div class="w-full max-w-lg rounded-3xl bg-zinc-900 border border-amber-500/30 p-6 sm:p-7 shadow-2xl animate-modal relative">
+      <button onclick="closeModal('allergenModal')" class="absolute top-4 right-4 p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800 transition cursor-pointer" aria-label="Chiudi">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+          <i data-lucide="shield-alert" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h2 class="font-serif text-xl font-bold text-amber-300">Informativa Allergeni &amp; Celiachia</h2>
+          <p class="text-xs text-zinc-400 uppercase tracking-wider">Allergen &amp; Celiac Notice</p>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-sm leading-relaxed">
+        <!-- Italian Notice -->
+        <div class="p-4 rounded-2xl bg-zinc-950/80 border border-zinc-800">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400 mb-1.5">
+            <span>🇮🇹 Italiano</span>
+          </div>
+          <p class="text-zinc-200">
+            Si informa la clientela che i nostri prodotti contengono glutine e che il locale non dispone di cucina separata nè di preparazioni dedicate per persone celiache.
+          </p>
+        </div>
+
+        <!-- English Notice -->
+        <div class="p-4 rounded-2xl bg-zinc-950/80 border border-zinc-800">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400 mb-1.5">
+            <span>🇬🇧 English</span>
+          </div>
+          <p class="text-zinc-300">
+            Please be advised that our products contain gluten and our kitchen does not have separate preparation areas or dedicated gluten-free dishes for guests with celiac disease.
+          </p>
+        </div>
+
+        <p class="text-xs text-zinc-400 text-center">
+          Per qualsiasi ulteriore informazione sugli allergeni presenti nei singoli piatti o bevande, rivolgersi al personale di sala.
+        </p>
+      </div>
+
+      <button
+        onclick="closeModal('allergenModal')"
+        class="mt-6 w-full py-3 rounded-xl bg-amber-500 text-zinc-950 font-bold text-sm hover:bg-amber-400 transition cursor-pointer"
+      >
+        Ho capito / Understood
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: IL MIO TAVOLO (WISH-LIST / RIEPILOGO ORDINE) ==================== -->
+  <div id="tableOrderModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'tableOrderModal')">
+    <div class="w-full max-w-lg max-h-[90vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-zinc-900 border-t sm:border border-amber-500/30 shadow-2xl animate-modal overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-zinc-950/90 border-b border-zinc-800 flex items-center justify-between">
+        <div>
+          <h2 class="font-serif text-xl font-bold text-amber-300 flex items-center gap-2">
+            <i data-lucide="clipboard-list" class="w-5 h-5 text-amber-400"></i>
+            <span data-i18n="orderModalTitle">La Tua Selezione</span>
+          </h2>
+          <p class="text-xs text-zinc-400" data-i18n="orderModalSub">Mostra questo schermo al cameriere per ordinare</p>
+        </div>
+        <button onclick="closeModal('tableOrderModal')" class="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800 transition cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Scrollable Order List -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-4">
+        <!-- Coperto Selector -->
+        <div class="p-3.5 rounded-2xl bg-zinc-950/70 border border-amber-500/20 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-semibold text-zinc-100" data-i18n="coverPersonsLabel">Numero Coperti (€ 1,50 / pers.)</div>
+            <div class="text-xs text-zinc-400" data-i18n="coverPersonsHint">Calcola il coperto nel totale stimato</div>
+          </div>
+          <div class="flex items-center gap-2.5 bg-zinc-900 px-2.5 py-1.5 rounded-xl border border-zinc-800">
+            <button onclick="updateCovers(-1)" class="w-7 h-7 rounded-lg bg-zinc-800 text-zinc-200 hover:bg-zinc-700 flex items-center justify-center font-bold cursor-pointer">-</button>
+            <span id="coversCount" class="w-5 text-center font-bold text-amber-400 text-sm">0</span>
+            <button onclick="updateCovers(1)" class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 flex items-center justify-center font-bold cursor-pointer">+</button>
+          </div>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cartItemsList" class="space-y-2.5">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Optional Note for Waiter -->
+        <div>
+          <label for="orderNotes" class="block text-xs font-semibold text-zinc-400 mb-1.5" data-i18n="notesLabel">
+            Note per il cameriere (es. salse, cottura, senza cipolla...)
+          </label>
+          <textarea
+            id="orderNotes"
+            rows="2"
+            placeholder="Scrivi qui eventuali preferenze..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-amber-400/50 text-xs text-zinc-200 placeholder-zinc-600 outline-none resize-none"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Footer Summary & Actions -->
+      <div class="p-5 bg-zinc-950 border-t border-zinc-800 space-y-3">
+        <div class="space-y-1 text-xs text-zinc-400">
+          <div class="flex justify-between">
+            <span data-i18n="subtotalLabel">Subtotale piatti &amp; drink</span>
+            <span id="modalSubtotal" class="text-zinc-200 font-medium">€ 0,00</span>
+          </div>
+          <div class="flex justify-between">
+            <span id="modalCoversLabel">Coperto (0 pers.)</span>
+            <span id="modalCoversTotal" class="text-zinc-200 font-medium">€ 0,00</span>
+          </div>
+          <div class="flex justify-between items-baseline pt-2 border-t border-zinc-800/80 text-base font-extrabold text-amber-400">
+            <span data-i18n="totalEstimatedLabel">Totale Stimato</span>
+            <span id="modalGrandTotal" class="text-xl">€ 0,00</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button
+            onclick="clearCart()"
+            class="py-3 px-4 rounded-xl bg-zinc-800/90 text-zinc-300 font-semibold text-xs sm:text-sm hover:bg-zinc-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span data-i18n="clearCartBtn">Svuota</span>
+          </button>
+          <button
+            onclick="toggleWaiterView()"
+            id="waiterModeBtn"
+            class="py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-extrabold text-xs sm:text-sm hover:brightness-105 transition flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <i data-lucide="eye" class="w-4 h-4"></i>
+            <span data-i18n="showWaiterBtn">Schermo Cameriere</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: WAITER HIGH-CONTRAST VIEW ==================== -->
+  <div id="waiterViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-zinc-950/95 backdrop-blur-md">
+    <div class="w-full max-w-md rounded-3xl bg-white text-zinc-950 p-6 shadow-2xl animate-modal">
+      <div class="flex items-center justify-between border-b-2 border-zinc-200 pb-3 mb-4">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-600">CIVICO32 • RIEPILOGO TAVOLO</span>
+          <h3 class="text-xl font-black text-zinc-900">Ordine Selezionato</h3>
+        </div>
+        <button onclick="closeModal('waiterViewModal')" class="p-2 rounded-xl bg-zinc-100 text-zinc-700 hover:bg-zinc-200 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="waiterChecklist" class="space-y-2.5 max-h-[55vh] overflow-y-auto pr-1 text-base font-semibold">
+        <!-- High contrast items for waiter -->
+      </div>
+
+      <div id="waiterNotesBox" class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-zinc-800">
+        <span class="font-bold uppercase text-amber-800">Note:</span> <span id="waiterNotesText"></span>
+      </div>
+
+      <div class="mt-4 pt-3 border-t-2 border-zinc-200 flex items-center justify-between">
+        <span class="text-sm font-bold text-zinc-600">TOTALE INDICATIVO</span>
+        <span id="waiterGrandTotal" class="text-2xl font-black text-zinc-950">€ 0,00</span>
+      </div>
+
+      <button
+        onclick="closeModal('waiterViewModal')"
+        class="mt-5 w-full py-3 rounded-xl bg-zinc-900 text-amber-400 font-bold text-sm cursor-pointer"
+      >
+        Torna al Menu
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: QR CODE GENERATOR FOR TABLES ==================== -->
+  <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'qrModal')">
+    <div class="w-full max-w-sm rounded-3xl bg-zinc-900 border border-amber-500/30 p-6 text-center shadow-2xl animate-modal relative">
+      <button onclick="closeModal('qrModal')" class="absolute top-4 right-4 p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800 transition cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold tracking-widest uppercase mb-2">
+        QR Code Tavoli
+      </div>
+      <h3 class="font-display text-2xl font-bold text-white">CIVICO32</h3>
+      <p class="text-xs text-zinc-400 mt-1">Inquadra per aprire il Menu Digitale</p>
+
+      <!-- QR Container -->
+      <div class="mt-5 p-4 bg-white rounded-2xl inline-flex items-center justify-center shadow-xl mx-auto">
+        <div id="qrcodeCanvas"></div>
+      </div>
+
+      <p class="mt-4 text-[11px] text-zinc-400">
+        Puoi scaricare l'immagine PNG del QR Code e stamparla per i cavalieri da tavolo del locale.
+      </p>
+
+      <button
+        onclick="downloadQRCode()"
+        class="mt-4 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 hover:brightness-105 transition cursor-pointer"
+      >
+        <i data-lucide="download" class="w-4 h-4"></i>
+        <span>Scarica QR Code (PNG)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT DATA & LOGIC ==================== -->
+  <script>
+    // ==================== 1. COMPLETE MENU DATABASE (100% FAITHFUL TO PDF) ====================
+    const MENU_CATEGORIES = [
+      {
+        id: 'panini',
+        title: 'Panini',
+        titleEn: 'Gourmet Burgers & Sandwiches',
+        icon: 'beef',
+        subtitle: 'Burgers artigianali, carni selezionate e sapori irpini',
+        items: [
+          {
+            id: 'pan-royal',
+            name: 'ROYAL',
+            price: 10.00,
+            desc: 'Hamburger 150g, Zucchine, Maionese, Cipolla, Cheddar, Pomodori'
+          },
+          {
+            id: 'pan-32',
+            name: '32',
+            price: 10.00,
+            badge: 'Specialità della Casa',
+            desc: 'Hamburger 150g, Provola Affumicata, Peperoni Friggitelli, Salsa Rosa, Bacon'
+          },
+          {
+            id: 'pan-double',
+            name: 'DOUBLE',
+            price: 13.00,
+            badge: '300g Double',
+            desc: 'Doppio Hamburger 300g, Double Cheddar, Double Bacon, Salsa Barbecue, Cipolla di Tropea, Insalata'
+          },
+          {
+            id: 'pan-bafalo',
+            name: 'BAFALO',
+            price: 10.00,
+            badge: 'Territorio',
+            desc: 'Crudo, Bufala Campana, Maionese, Olio Extravergine Arianese'
+          },
+          {
+            id: 'pan-chicken',
+            name: 'CHICKEN',
+            price: 8.00,
+            desc: 'Hamburger di Pollo 150g, Cheddar, Pomodori, Insalata (contorno Patatine)'
+          },
+          {
+            id: 'pan-hotdog',
+            name: 'HOT DOG',
+            price: 7.00,
+            desc: 'Würstel Suino (salse a scelta)'
+          },
+          {
+            id: 'pan-caprese',
+            name: 'CAPRESE',
+            price: 7.00,
+            badge: 'Vegetariano',
+            desc: 'Fiordilatte Locale, Pomodoro, Rucola'
+          },
+          {
+            id: 'pan-panciccio',
+            name: 'PAN-CICCIO',
+            price: 8.00,
+            desc: 'Hamburger 150g, Cipolla di Tropea Caramellata, Stracciata Pugliese, Bacon, Peperoni Grigliati'
+          },
+          {
+            id: 'pan-datterino',
+            name: 'DATTERINO',
+            price: 10.00,
+            badge: 'Gourmet',
+            desc: 'Hamburger 150g, Datterino Giallo Saltato, Stracciata Pugliese, Rucola Paesana Gourmet, Glassa Balsamico'
+          },
+          {
+            id: 'pan-funghetto',
+            name: 'FUNGHETTO',
+            price: 10.00,
+            desc: 'Hamburger 150g, Melanzane a Funghetto, Provola Affumicata, Salsa BBQ'
+          },
+          {
+            id: 'pan-caramellohot',
+            name: 'CARAMELLO HOT',
+            price: 10.00,
+            badge: 'Piccante',
+            desc: 'Hamburger 150g, Provola Affumicata, Cipolla Caramellata, Salsa Piccante, Rucola Paesana'
+          }
+        ]
+      },
+      {
+        id: 'piadine',
+        title: 'Piadine, Tagliere & Altro',
+        titleEn: 'Piadinas, Boards & Mains',
+        icon: 'utensils-crossed',
+        subtitle: 'Piadine farcite al momento, taglieri misti e secondi',
+        items: [
+          {
+            id: 'pia-crudaiola',
+            name: 'CRUDAIOLA',
+            price: 7.00,
+            desc: 'Prosciutto Crudo, Provola Dolce/Affumicata, Rucola'
+          },
+          {
+            id: 'pia-milano',
+            name: 'MILANO',
+            price: 7.00,
+            desc: 'Salame Milanese, Provola Dolce/Affumicata, Rucola'
+          },
+          {
+            id: 'pia-parmacotto',
+            name: 'PARMA-COTTO',
+            price: 7.00,
+            desc: 'Prosciutto Cotto, Provola Dolce/Affumicata, Rucola'
+          },
+          {
+            id: 'pia-bologna',
+            name: 'BOLOGNA',
+            price: 7.00,
+            desc: 'Mortadella Bolognese, Provola Dolce/Affumicata, Rucola'
+          },
+          {
+            id: 'pia-tagliere',
+            name: 'TAGLIERE',
+            price: 7.00,
+            badge: 'Da Condividere',
+            desc: 'Affettati Misti & Mozzarella Fiordilatte o Bufala'
+          },
+          {
+            id: 'pia-cotoletta',
+            name: 'COTOLETTA & PATATINE',
+            price: 7.00,
+            desc: 'Cotoletta Milanese & Patatine Classiche'
+          }
+        ]
+      },
+      {
+        id: 'friggitoria',
+        title: 'Friggitoria',
+        titleEn: 'Fried Specialties',
+        icon: 'flame',
+        subtitle: 'Sfiziosità calde e croccanti appena fritte',
+        items: [
+          {
+            id: 'fri-wurstel-cheddar',
+            name: 'WÜRSTEL E PATATINE CON FONDUTA DI CHEDDAR',
+            price: 7.00,
+            desc: 'Porzione abbondante con fonduta calda di formaggio Cheddar'
+          },
+          {
+            id: 'fri-patate-salsiccia',
+            name: 'PATATE, SALSICCIA SBRICIOLATA E PROVOLA AFFUMICATA',
+            price: 7.00,
+            badge: 'Fuori Menù / Su Disp.',
+            desc: 'Nota: Non sempre disponibile — chiedere al personale'
+          },
+          {
+            id: 'fri-wurstel-patatine',
+            name: 'WÜRSTEL E PATATINE',
+            price: 6.00,
+            desc: 'Classico abbinamento croccante'
+          },
+          {
+            id: 'fri-patatine-bacon',
+            name: 'PATATINE & BACON CROCCANTE CON CHEDDAR',
+            price: 6.00,
+            desc: 'Patatine dorate, bacon croccante e crema Cheddar'
+          },
+          {
+            id: 'fri-chele',
+            name: 'CHELE DI GRANCHIO',
+            price: 5.00,
+            desc: 'Croccanti chele di granchio dorate'
+          },
+          {
+            id: 'fri-patatine',
+            name: 'PATATINE CLASSICHE O DIPPERS',
+            price: 5.00,
+            desc: 'A scelta tra taglio classico o dippers con buccia'
+          },
+          {
+            id: 'fri-nuggets',
+            name: 'NUGGETS',
+            price: 5.00,
+            desc: 'Bocconcini di pollo dorati e croccanti'
+          },
+          {
+            id: 'fri-crocche',
+            name: 'CROCCHÈ DI PATATE',
+            price: 5.00,
+            desc: 'Crocchette di patate filanti'
+          },
+          {
+            id: 'fri-alette',
+            name: 'ALETTE DI POLLO',
+            price: 5.00,
+            desc: 'Alette di pollo speziate e croccanti'
+          }
+        ]
+      },
+      {
+        id: 'birre',
+        title: 'Birre',
+        titleEn: 'Draft & Bottled Beers',
+        icon: 'beer',
+        subtitle: 'Alla Spina (0,3L / 0,4L / 0,5L) e selezione in Bottiglia',
+        items: [
+          // BIRRA ALLA SPINA (with multi-size selector)
+          {
+            id: 'bir-kozel',
+            name: 'KOZEL',
+            badge: 'Alla Spina',
+            desc: 'Birra alla spina — Seleziona il formato desiderato',
+            variants: [
+              { label: '0,3L', price: 3.50 },
+              { label: '0,4L', price: 5.00 },
+              { label: '0,5L', price: 6.00 }
+            ]
+          },
+          {
+            id: 'bir-stbenoit-ambree',
+            name: 'ST BENOÎT AMBRÉE',
+            badge: 'Alla Spina',
+            desc: "Bière d'Abbaye • Abdijbier — Seleziona il formato",
+            variants: [
+              { label: '0,3L', price: 4.50 },
+              { label: '0,4L', price: 5.50 },
+              { label: '0,5L', price: 6.50 }
+            ]
+          },
+          {
+            id: 'bir-stbenoit-tripel',
+            name: 'SAINT BENOÎT TRIPEL (8% VOL.)',
+            badge: 'Alla Spina • 8%',
+            desc: "Bière d'Abbaye • Abdijbier — Seleziona il formato",
+            variants: [
+              { label: '0,3L', price: 5.50 },
+              { label: '0,4L', price: 6.50 },
+              { label: '0,5L', price: 7.00 }
+            ]
+          },
+          // BIRRA IN BOTTIGLIA
+          {
+            id: 'bir-bjorn',
+            name: 'BJORN (8,3%)',
+            price: 5.00,
+            badge: 'Bottiglia 33cl',
+            desc: 'Blonde • 33cl'
+          },
+          {
+            id: 'bir-ceres',
+            name: 'CERES (7,7%)',
+            price: 4.00,
+            badge: 'Bottiglia 33cl',
+            desc: 'Blonde • 33cl'
+          },
+          {
+            id: 'bir-guinnes',
+            name: 'GUINNES (5,6%)',
+            price: 5.00,
+            badge: 'Bottiglia 33cl',
+            desc: 'Dark • 33cl'
+          },
+          {
+            id: 'bir-raffo',
+            name: 'RAFFO (4,7%)',
+            price: 5.00,
+            badge: 'Bottiglia 33cl',
+            desc: 'Blonde • 33cl'
+          },
+          {
+            id: 'bir-corona',
+            name: 'CORONA (4,2%)',
+            price: 5.00,
+            badge: 'Bottiglia 33cl',
+            desc: 'Blonde • 33cl'
+          },
+          {
+            id: 'bir-peroni',
+            name: 'PERONI (4,7%)',
+            price: 5.00,
+            badge: 'Bottiglia 33cl',
+            desc: 'Blonde • 33cl'
+          },
+          {
+            id: 'bir-wisserhaner',
+            name: 'WISSE RHANER (5,0%)',
+            price: 4.00,
+            badge: 'Bottiglia 50cl',
+            desc: 'Blonde • 50cl'
+          }
+        ]
+      },
+      {
+        id: 'bibite',
+        title: 'Bibite & Analcolici',
+        titleEn: 'Soft Drinks & Water',
+        icon: 'cup-soda',
+        subtitle: 'Bibite fresche, aperitivi analcolici e acqua',
+        items: [
+          { id: 'bib-cocacola', name: 'COCA COLA 33CL', price: 2.50, desc: 'Lattina / Bottiglia 33cl' },
+          { id: 'bib-estathe', name: 'ESTATHÉ (PESCA / LIMONE)', price: 2.50, desc: 'Gusto Pesca o Limone' },
+          { id: 'bib-sanpellegrino', name: 'COCKTAIL SANPELLEGRINO (BIANCO / ROSSO)', price: 2.50, desc: 'Disponibile Bianco o Rosso' },
+          { id: 'bib-redbull', name: 'RED BULL', price: 3.00, desc: 'Energy Drink 25cl' },
+          { id: 'bib-crodino', name: 'CRODINO', price: 2.50, desc: 'Aperitivo analcolico biondo' },
+          { id: 'bib-schweppes', name: 'SCHWEPPES LEMON / TONICA', price: 2.50, desc: 'A scelta Lemon o Acqua Tonica' },
+          { id: 'bib-camparisoda', name: 'CAMPARI SODA', price: 2.50, desc: 'Aperitivo monodose 9,8cl' },
+          { id: 'bib-cedrata', name: 'CEDRATA TASSONI', price: 2.50, desc: 'Classica cedrata italiana' },
+          { id: 'bib-acqua', name: 'ACQUA NATURALE / MINERALE GRANDE', price: 2.00, desc: 'Bottiglia grande naturale o frizzante' }
+        ]
+      },
+      {
+        id: 'gintonic',
+        title: 'Gin Tonic',
+        titleEn: 'Premium Gin & Tonic',
+        icon: 'martini',
+        subtitle: 'Selezione di Gin artigianali ed internazionali serviti con tonica premium',
+        items: [
+          { id: 'gin-bombay', name: 'BOMBAY SAPPHIRE', price: 6.00, desc: 'London Dry Gin — Botaniche bilanciate' },
+          { id: 'gin-tanqueray', name: 'TANQUERAY', price: 6.00, desc: 'London Dry Gin — Secco e agrumato' },
+          { id: 'gin-ginmare', name: 'GIN MARE', price: 7.00, desc: 'Mediterranean Gin — Basilico, timo, rosmarino e oliva arbequina' },
+          { id: 'gin-nordes', name: 'NORDÉS', price: 7.00, desc: 'Atlantic Galician Gin — Fresco e floreale' },
+          { id: 'gin-hendricks', name: "HENDRICK'S", price: 8.00, desc: 'Scottish Gin — Infuso di cetriolo e petali di rosa' },
+          { id: 'gin-amuerte', name: 'AMUERTE (BLACK)', price: 8.00, desc: 'Coca Leaf Gin — Note esotiche e spezie fini' },
+          { id: 'gin-roku', name: 'ROKU (JAPANESE GIN)', price: 8.00, desc: 'Craft Japanese Gin — 6 botaniche giapponesi (fiore di sakura, yuzu, tè sencha)' },
+          { id: 'gin-monkey47', name: 'MONKEY 47', price: 9.00, badge: 'Top Selection', desc: 'Schwarzwald Dry Gin — 47 botaniche della Foresta Nera' },
+          { id: 'gin-knuthansen', name: 'KNUT HANSEN', price: 10.00, badge: 'Craft Luxury', desc: 'Dry Gin tedesco — Mela, basilico, cetriolo e ginepro' }
+        ]
+      },
+      {
+        id: 'cocktails',
+        title: 'Long Drink & Cocktails',
+        titleEn: 'Mixology & Cocktails',
+        icon: 'wine',
+        subtitle: 'Grandi classici della miscelazione, Pestati e proposte Analcoliche',
+        items: [
+          {
+            id: 'drk-longdrink',
+            name: 'LONG DRINK (SELEZIONE CLASSICA)',
+            price: 5.00,
+            badge: '€ 5,00',
+            desc: 'Vodka RedBull • Vodka Lemon • Gin Lemon • Negroni • Negroni Sbagliato • Negrosky • Americano • Ron & Coca • Cuba Libre • Mimosa',
+            subOptions: [
+              'Vodka RedBull',
+              'Vodka Lemon',
+              'Gin Lemon',
+              'Negroni',
+              'Negroni Sbagliato',
+              'Negrosky',
+              'Americano',
+              'Ron & Coca',
+              'Cuba Libre',
+              'Mimosa'
+            ]
+          },
+          { id: 'drk-moscowmule', name: 'MOSCOW MULE', price: 8.00, desc: 'Vodka, Ginger Beer, Succo di Lime fresco' },
+          { id: 'drk-margarita', name: 'MARGARITA', price: 8.00, desc: 'Tequila, Triple Sec, Succo di Lime fresco' },
+          { id: 'drk-mojito', name: 'MOJITO', price: 8.00, desc: 'Rum Bianco, Menta fresca, Lime, Zucchero di canna, Soda' },
+          { id: 'drk-longisland', name: 'LONG ISLAND ICE TEA', price: 8.00, desc: 'Vodka, Gin, Rum Bianco, Tequila, Triple Sec, Limone, Cola' },
+          { id: 'drk-pinacolada', name: 'PIÑA COLADA', price: 8.00, desc: 'Rum Bianco, Crema di Cocco, Succo di Ananas' },
+          { id: 'drk-japanese', name: 'JAPANESE ICE TEA', price: 8.00, desc: 'Vodka, Gin, Rum Bianco, Midori, Sweet & Sour, Lemon Soda' },
+          { id: 'drk-caipiroska', name: 'CAIPIROSKA', price: 7.00, desc: 'Vodka, Lime pestato, Zucchero di canna (anche alla frutta)' },
+          { id: 'drk-mojito-analcolico', name: 'MOJITO ANALCOLICO', price: 7.00, badge: '0% Alcol', desc: 'Menta fresca, Lime, Zucchero di canna, Ginger Ale / Lemon' },
+          { id: 'drk-cocktail-analcolico', name: 'COCKTAIL ANALCOLICO', price: 6.00, badge: '0% Alcol', desc: 'Miscela fresca alla frutta ideata dal barman' }
+        ]
+      },
+      {
+        id: 'spirits',
+        title: 'Amari, Whisky, Grappe & Ron',
+        titleEn: 'Spirits, Whisky, Grappa & Rum',
+        icon: 'flame-kindling',
+        subtitle: 'Fine pasto e distillati da meditazione selezionati',
+        items: [
+          // AMARI
+          {
+            id: 'ama-selezione',
+            name: 'AMARI SELEZIONE CLASSICA',
+            price: 3.00,
+            badge: 'Amari',
+            desc: 'Montenegro • Fernet Branca • Amaro del Capo • Jägermeister • Brancamenta • Petrus • Lucano • Unicum • Limoncello',
+            subOptions: [
+              'Montenegro',
+              'Fernet Branca',
+              'Amaro del Capo',
+              'Jägermeister',
+              'Brancamenta',
+              'Petrus',
+              'Lucano',
+              'Unicum',
+              'Limoncello'
+            ]
+          },
+          { id: 'ama-jefferson', name: 'JEFFERSON', price: 4.00, badge: 'Amaro Importante', desc: 'Amaro Importante calabrese — Botaniche mediterranee' },
+
+          // WHISKY
+          { id: 'whi-jack', name: "JACK DANIEL'S", price: 6.00, badge: 'Whisky', desc: 'Tennessee Whiskey' },
+          { id: 'whi-busker', name: 'BUSKER IRISH', price: 6.00, badge: 'Whisky', desc: 'Irish Whiskey' },
+          { id: 'whi-redlabel', name: 'RED LABEL', price: 6.00, badge: 'Whisky', desc: 'Johnnie Walker Red Label Scotch Whisky' },
+          { id: 'whi-jb', name: 'J&B', price: 6.00, badge: 'Whisky', desc: 'Justerini & Brooks Blended Scotch Whisky' },
+          { id: 'whi-jameson', name: 'JAMESON (IRISH WHISKEY)', price: 6.00, badge: 'Whisky', desc: 'Triple Distilled Irish Whiskey' },
+          { id: 'whi-talisker', name: 'TALISKER (SINGLE MALT)', price: 7.00, badge: 'Single Malt', desc: 'Isle of Skye Single Malt Scotch Whisky' },
+          { id: 'whi-oban14', name: 'OBAN 14 ANNI', price: 8.00, badge: 'Single Malt 14Y', desc: 'West Highland Single Malt Scotch Whisky' },
+          { id: 'whi-ballantines', name: "BALLANTINE'S", price: 8.00, badge: 'Whisky', desc: 'Blended Scotch Whisky' },
+          { id: 'whi-lagavulin', name: 'LAGAVULIN', price: 10.00, badge: 'Islay Single Malt', desc: 'Islay Single Malt Scotch Whisky — Torbato intenso' },
+          { id: 'whi-jwswing', name: 'JOHNNIE WALKER SWING', price: 12.00, badge: 'Riserva', desc: 'Blended Scotch Whisky di pregio' },
+
+          // GRAPPE
+          { id: 'gra-of', name: 'GRAPPA OF', price: 5.00, badge: 'Grappa', desc: 'Bonollo Grappa OF Amarone Barrique' },
+          { id: 'gra-903', name: 'GRAPPA 903', price: 5.00, badge: 'Grappa', desc: 'Bonollo Grappa 903 Barrique' },
+          { id: 'gra-berta', name: 'BERTA MONPRÀ', price: 5.00, badge: 'Grappa', desc: 'Distillerie Berta — Grappa invecchiata' },
+          { id: 'gra-18lune', name: 'DICIOTTO LUNE', price: 6.00, badge: 'Grappa Stravecchia', desc: 'Marzadro — Grappa Stravecchia affinata in piccole botti' },
+          { id: 'gra-cavallina', name: 'CAVALLINA BIANCA', price: 6.00, badge: 'Grappa', desc: 'Jacopo Poli — Grappa morbida ed elegante' },
+
+          // RON
+          { id: 'ron-diplomatico', name: 'DIPLOMÁTICO', price: 6.00, badge: 'Ron', desc: 'Ron Reserva Exclusiva — Venezuela' },
+          { id: 'ron-pampero', name: 'PAMPERO ESPECIAL', price: 6.00, badge: 'Ron', desc: 'Ron Añejo — Venezuela' },
+          { id: 'ron-havana7', name: 'HAVANA 7', price: 6.00, badge: 'Ron', desc: 'Havana Club Añejo 7 Años — Cuba' },
+          { id: 'ron-bacardi', name: 'BACARDI', price: 6.00, badge: 'Ron', desc: 'Ron Superior — Caraibi' },
+          { id: 'ron-matusalem', name: 'MATUSALEM', price: 7.00, badge: 'Ron', desc: 'Ron Gran Reserva — Repubblica Dominicana' },
+          { id: 'ron-donpapa', name: 'DON PAPA', price: 7.00, badge: 'Ron', desc: 'Small Batch Rum — Filippine' },
+          { id: 'ron-flordecana', name: 'FLOR DE CAÑA 12 ANNI', price: 7.00, badge: 'Ron 12Y', desc: 'Ultra Premium Rum — Nicaragua' },
+          { id: 'ron-presidente', name: 'PRESIDENTE 15 ANNI', price: 7.00, badge: 'Ron 15Y', desc: 'Ron Solera 15 Años — Repubblica Dominicana' },
+          { id: 'ron-zacapa23', name: 'ZACAPA 23', price: 8.00, badge: 'Ron Centenario', desc: 'Ron Zacapa Centenario Sistema Solera 23 — Guatemala' }
+        ]
+      },
+      {
+        id: 'vini',
+        title: 'Bollicine & Vini',
+        titleEn: 'Sparkling, Red & White Wines',
+        icon: 'grape',
+        subtitle: 'Eccellenze d’Irpinia, Campania e grandi etichette italiane (Calice / Bottiglia)',
+        items: [
+          // BOLLICINE
+          {
+            id: 'vin-terraserena',
+            name: 'TERRA SERENA VALDOBBIADENE',
+            badge: 'Bollicine',
+            desc: 'Prosecco Superiore DOCG — Veneto',
+            variants: [
+              { label: 'Calice', price: 3.50 },
+              { label: 'Bottiglia', price: 20.00 }
+            ]
+          },
+          {
+            id: 'vin-franciacorta',
+            name: 'FRANCIACORTA CORTE DI PROVAGLIO',
+            badge: 'Bollicine',
+            desc: 'Franciacorta DOCG — Lombardia',
+            variants: [
+              { label: 'Calice', price: 6.00 },
+              { label: 'Bottiglia', price: 30.00 }
+            ]
+          },
+
+          // VINI ROSSI
+          {
+            id: 'vin-valpolicella',
+            name: 'VALPOLICELLA VENTURINI DOC (12,5%)',
+            badge: 'Rosso • Veneto',
+            desc: 'Rosso Veneto • 12,5% Vol.',
+            variants: [
+              { label: 'Calice', price: 6.00 },
+              { label: 'Bottiglia', price: 25.00 }
+            ]
+          },
+          {
+            id: 'vin-tauri',
+            name: 'TAURÌ AGLIANICO CANTINA CAGGIANO (13,5%)',
+            badge: 'Eccellenza Irpina',
+            desc: 'Rosso Campania • Cantina Antonio Caggiano (Taurasi) • 13,5% Vol.',
+            variants: [
+              { label: 'Calice', price: 5.00 },
+              { label: 'Bottiglia', price: 20.00 }
+            ]
+          },
+          {
+            id: 'vin-altoreale',
+            name: "ALTO REALE NERO D'AVOLA DOC (13,5%)",
+            badge: 'Rosso • Sicilia',
+            desc: 'Rosso Sicilia • 13,5% Vol.',
+            variants: [
+              { label: 'Calice', price: 6.00 },
+              { label: 'Bottiglia', price: 20.00 }
+            ]
+          },
+          {
+            id: 'vin-primitivo',
+            name: 'PRIMITIVO DI MANDURIA DOC (14,5%)',
+            badge: 'Rosso • Puglia',
+            desc: 'Rosso Puglia • 14,5% Vol.',
+            variants: [
+              { label: 'Calice', price: 7.00 },
+              { label: 'Bottiglia', price: 25.00 }
+            ]
+          },
+          {
+            id: 'vin-neroditroia',
+            name: 'NERO DI TROIA (13,5%)',
+            badge: 'Rosso • Puglia',
+            desc: 'Rosso Regione Puglia • 13,5% Vol.',
+            variants: [
+              { label: 'Calice', price: 6.00 },
+              { label: 'Bottiglia', price: 22.00 }
+            ]
+          },
+          {
+            id: 'vin-satyricon',
+            name: 'LUIGI TECCE SATYRICON (13%)',
+            price: 50.00,
+            badge: 'Eccellenza Irpina • Solo Bottiglia',
+            desc: 'Rosso Campania (Paternopoli, AV) • 13% Vol. • Disponibile solo in Bottiglia'
+          },
+
+          // VINI BIANCHI
+          {
+            id: 'vin-falanghina-taburno',
+            name: 'FALANGHINA DEL SANNIO TABURNO DOC',
+            badge: 'Bianco • Campania',
+            desc: 'Vino Bianco Campania',
+            variants: [
+              { label: 'Calice', price: 5.00 },
+              { label: 'Bottiglia', price: 18.00 }
+            ]
+          },
+          {
+            id: 'vin-sannio-greco',
+            name: 'SANNIO GRECO DOC',
+            badge: 'Bianco • Campania',
+            desc: 'Vino Bianco Campania',
+            variants: [
+              { label: 'Calice', price: 5.00 },
+              { label: 'Bottiglia', price: 18.00 }
+            ]
+          },
+          {
+            id: 'vin-sannio-fiano',
+            name: 'SANNIO FIANO DOC',
+            badge: 'Bianco • Campania',
+            desc: 'Vino Bianco Campania',
+            variants: [
+              { label: 'Calice', price: 5.00 },
+              { label: 'Bottiglia', price: 18.00 }
+            ]
+          },
+          {
+            id: 'vin-malvasia',
+            name: 'MALVASIA DEL LAZIO IGP (VILLA SIMONE)',
+            badge: 'Bianco • Lazio',
+            desc: 'Villa Simone • Vino Bianco Lazio',
+            variants: [
+              { label: 'Calice', price: 5.00 },
+              { label: 'Bottiglia', price: 18.00 }
+            ]
+          },
+          {
+            id: 'vin-codadivolpe',
+            name: 'CODA DI VOLPE TABURNO SANNIO DOC',
+            badge: 'Bianco • Campania',
+            desc: 'Vino Bianco Campania',
+            variants: [
+              { label: 'Calice', price: 6.00 },
+              { label: 'Bottiglia', price: 20.00 }
+            ]
+          },
+          {
+            id: 'vin-grecoditufo',
+            name: 'GRECO DI TUFO DOCG',
+            badge: 'Bianco • Irpinia DOCG',
+            desc: 'Vino Bianco Campania DOCG',
+            variants: [
+              { label: 'Calice', price: 6.00 },
+              { label: 'Bottiglia', price: 20.00 }
+            ]
+          },
+          {
+            id: 'vin-falerno',
+            name: 'FALERNO DEL MASSICO FALANGHINA DOC',
+            badge: 'Bianco • Cantina Moio',
+            desc: 'Cantina Moio • Vino Bianco Campania',
+            variants: [
+              { label: 'Calice', price: 7.00 },
+              { label: 'Bottiglia', price: 30.00 }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ==================== 2. STATE MANAGEMENT ====================
+    let currentLang = 'it';
+    let searchQuery = '';
+    let activeCategoryId = MENU_CATEGORIES[0].id;
+    let selectedVariantIndex = {}; // Tracks selected variant (e.g. 0.3L/0.4L/0.5L or Calice/Bottiglia) per item
+    let selectedSubOption = {};    // Tracks selected cocktail/amaro flavor
+    let cart = [];                 // Array of { key, name, variantLabel, price, qty }
+    let covers = 0;                // Number of guests for €1.50 coperto calculation
+    const COVER_PRICE = 1.50;
+
+    // UI Translations (IT / EN)
+    const I18N = {
+      it: {
+        coverBadge: 'Coperto € 1,50',
+        welcomeSubtitle: 'Benvenuti nel cuore di Ariano Irpino — Selezione Gourmet & Mixology',
+        callBtn: 'Chiama • 327 1737644',
+        allergenBtn: 'Info Allergeni',
+        qrBtn: 'QR Tavolo',
+        searchPlaceholder: 'Cerca panino, ingrediente, birra, gin o vino...',
+        noResultsTitle: 'Nessun risultato trovato',
+        noResultsDesc: 'Prova a cercare un altro ingrediente, piatto o bevanda (es. "Provola", "Gin Mare", "Aglianico").',
+        resetSearchBtn: 'Mostra tutto il menu',
+        footerCover: 'Coperto € 1,50 a persona',
+        footerAllergenLink: 'Consulta Informativa Allergeni & Celiachia',
+        myTableBtn: 'Il Mio Tavolo',
+        myTableSub: 'Tocca per mostrare al cameriere',
+        orderModalTitle: 'La Tua Selezione',
+        orderModalSub: 'Mostra questo schermo al cameriere per ordinare',
+        coverPersonsLabel: 'Numero Coperti (€ 1,50 / pers.)',
+        coverPersonsHint: 'Calcola il coperto nel totale stimato',
+        notesLabel: 'Note per il cameriere (es. salse, cottura, senza cipolla...)',
+        subtotalLabel: 'Subtotale piatti & drink',
+        totalEstimatedLabel: 'Totale Stimato',
+        clearCartBtn: 'Svuota',
+        showWaiterBtn: 'Schermo Cameriere',
+        addBtn: 'Aggiungi'
+      },
+      en: {
+        coverBadge: 'Cover charge € 1.50',
+        welcomeSubtitle: 'Welcome to the heart of Ariano Irpino — Gourmet Burgers & Mixology',
+        callBtn: 'Call • 327 1737644',
+        allergenBtn: 'Allergen Info',
+        qrBtn: 'Table QR',
+        searchPlaceholder: 'Search burger, ingredient, beer, gin or wine...',
+        noResultsTitle: 'No results found',
+        noResultsDesc: 'Try searching for another ingredient, dish or drink (e.g. "Provola", "Gin Mare", "Aglianico").',
+        resetSearchBtn: 'Show full menu',
+        footerCover: 'Cover charge € 1.50 per person',
+        footerAllergenLink: 'Read Allergen & Celiac Notice',
+        myTableBtn: 'My Table Order',
+        myTableSub: 'Tap to show the waiter',
+        orderModalTitle: 'Your Selection',
+        orderModalSub: 'Show this screen to your waiter to order',
+        coverPersonsLabel: 'Number of Guests (€ 1.50 / guest)',
+        coverPersonsHint: 'Include cover charge in estimated total',
+        notesLabel: 'Notes for the waiter (e.g. sauces, cooking preference...)',
+        subtotalLabel: 'Food & Drinks subtotal',
+        totalEstimatedLabel: 'Estimated Total',
+        clearCartBtn: 'Clear',
+        showWaiterBtn: 'Waiter Screen',
+        addBtn: 'Add'
+      }
+    };
+
+    // ==================== 3. FORMATTERS & HELPERS ====================
+    function formatEuro(amount) {
+      return '€ ' + amount.toFixed(2).replace('.', ',');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 1800);
+    }
+
+    // ==================== 4. RENDER NAVIGATION TABS ====================
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = MENU_CATEGORIES.map(cat => {
+        const isActive = cat.id === activeCategoryId;
+        const label = currentLang === 'en' ? cat.titleEn : cat.title;
+        return `
+          <button
+            onclick="scrollToCategory('${cat.id}')"
+            data-cat-tab="${cat.id}"
+            class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              isActive
+                ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 shadow-md shadow-amber-500/20'
+                : 'bg-zinc-900/90 text-zinc-300 border border-zinc-800 hover:border-amber-500/40 hover:text-amber-200'
+            }"
+          >
+            <i data-lucide="${cat.icon}" class="w-3.5 h-3.5 ${isActive ? 'text-zinc-950' : 'text-amber-400'}"></i>
+            <span>${label}</span>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function scrollToCategory(catId) {
+      activeCategoryId = catId;
+      renderCategoryTabs();
+      const target = document.getElementById(`section-${catId}`);
+      if (target) {
+        const navHeight = document.getElementById('stickyNav').offsetHeight + 14;
+        const y = target.getBoundingClientRect().top + window.scrollY - navHeight;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    // ==================== 5. RENDER MENU SECTIONS & ITEMS ====================
+    function renderMenu() {
+      const container = document.getElementById('menuContainer');
+      const emptyState = document.getElementById('emptySearchState');
+      const query = searchQuery.trim().toLowerCase();
+
+      let totalVisibleItems = 0;
+
+      const sectionsHTML = MENU_CATEGORIES.map(cat => {
+        const filteredItems = cat.items.filter(item => {
+          if (!query) return true;
+          const inName = item.name.toLowerCase().includes(query);
+          const inDesc = (item.desc || '').toLowerCase().includes(query);
+          const inBadge = (item.badge || '').toLowerCase().includes(query);
+          const inCat = cat.title.toLowerCase().includes(query) || cat.titleEn.toLowerCase().includes(query);
+          const inSub = (item.subOptions || []).some(opt => opt.toLowerCase().includes(query));
+          return inName || inDesc || inBadge || inCat || inSub;
+        });
+
+        if (filteredItems.length === 0) return '';
+        totalVisibleItems += filteredItems.length;
+
+        const catTitle = currentLang === 'en' ? `${cat.title} — ${cat.titleEn}` : cat.title;
+
+        const cardsHTML = filteredItems.map(item => {
+          const isFeatured = item.badge && (
+            item.badge.includes('Specialità') ||
+            item.badge.includes('Eccellenza') ||
+            item.badge.includes('Top Selection')
+          );
+
+          // Determine price & variant selector
+          let currentPrice = item.price;
+          let variantSelectorHTML = '';
+
+          if (item.variants && item.variants.length > 0) {
+            const selIdx = selectedVariantIndex[item.id] ?? 0;
+            currentPrice = item.variants[selIdx].price;
+
+            variantSelectorHTML = `
+              <div class="mt-3 flex flex-wrap items-center gap-1.5">
+                ${item.variants.map((v, idx) => `
+                  <button
+                    onclick="selectItemVariant('${item.id}', ${idx})"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                      idx === selIdx
+                        ? 'bg-amber-400 text-zinc-950 shadow-sm'
+                        : 'bg-zinc-950/90 text-zinc-300 border border-zinc-800 hover:border-amber-400/40'
+                    }"
+                  >
+                    ${v.label} &bull; ${formatEuro(v.price)}
+                  </button>
+                `).join('')}
+              </div>
+            `;
+          }
+
+          // Sub-options selector (e.g., Long Drink flavors or Amari selection)
+          let subOptionsHTML = '';
+          if (item.subOptions && item.subOptions.length > 0) {
+            const currentOpt = selectedSubOption[item.id] || item.subOptions[0];
+            subOptionsHTML = `
+              <div class="mt-3">
+                <label class="block text-[10px] uppercase tracking-wider text-amber-400/90 font-bold mb-1">
+                  Scegli variante per il promemoria:
+                </label>
+                <select
+                  onchange="selectItemSubOption('${item.id}', this.value)"
+                  class="w-full sm:w-auto px-3 py-1.5 rounded-xl bg-zinc-950 border border-amber-500/30 text-xs text-zinc-100 font-medium outline-none focus:border-amber-400"
+                >
+                  ${item.subOptions.map(opt => `
+                    <option value="${opt}" ${opt === currentOpt ? 'selected' : ''}>${opt}</option>
+                  `).join('')}
+                </select>
+              </div>
+            `;
+          }
+
+          // Quantity already in cart for this item
+          const itemInCartCount = cart
+            .filter(c => c.itemId === item.id)
+            .reduce((sum, c) => sum + c.qty, 0);
+
+          return `
+            <article class="rounded-2xl p-4 sm:p-5 transition-all duration-200 shadow-card ${
+              isFeatured ? 'featured-card' : 'glass-panel hover:border-amber-500/30'
+            }">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-serif text-base sm:text-lg font-bold text-zinc-50 tracking-wide leading-snug">
+                      ${item.name}
+                    </h3>
+                    ${item.badge ? `
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                        isFeatured
+                          ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
+                          : 'bg-zinc-800/90 text-zinc-300 border border-zinc-700/80'
+                      }">
+                        ${item.badge}
+                      </span>
+                    ` : ''}
+                  </div>
+
+                  ${item.desc ? `
+                    <p class="mt-1.5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                      ${item.desc}
+                    </p>
+                  ` : ''}
+
+                  ${variantSelectorHTML}
+                  ${subOptionsHTML}
+                </div>
+
+                <!-- Price & Add Button Column -->
+                <div class="flex flex-col items-end justify-between shrink-0 gap-2.5">
+                  <span class="font-sans text-base sm:text-lg font-extrabold text-amber-400 whitespace-nowrap">
+                    ${formatEuro(currentPrice)}
+                  </span>
+
+                  <button
+                    onclick="addToCart('${cat.id}', '${item.id}')"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-zinc-950 border border-amber-400/35 font-bold text-xs transition active:scale-95 cursor-pointer"
+                    aria-label="Aggiungi ${item.name} al tavolo"
+                  >
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>${itemInCartCount > 0 ? `(${itemInCartCount})` : I18N[currentLang].addBtn}</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <section id="section-${cat.id}" data-category-section="${cat.id}" class="scroll-mt-20">
+            <div class="flex items-end justify-between border-b border-amber-500/20 pb-3 mb-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <i data-lucide="${cat.icon}" class="w-5 h-5 text-amber-400"></i>
+                  <h2 class="font-display text-xl sm:text-2xl font-bold text-amber-300 tracking-wide">
+                    ${catTitle}
+                  </h2>
+                </div>
+                <p class="text-xs text-zinc-400 mt-1">${cat.subtitle}</p>
+              </div>
+              <span class="text-[11px] font-semibold text-zinc-500 shrink-0">
+                ${filteredItems.length} ${filteredItems.length === 1 ? 'voce' : 'voci'}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3.5">
+              ${cardsHTML}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      container.innerHTML = sectionsHTML;
+
+      if (totalVisibleItems === 0) {
+        container.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+      } else {
+        container.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+      }
+
+      lucide.createIcons();
+    }
+
+    // ==================== 6. VARIANT & SUB-OPTION HANDLERS ====================
+    function selectItemVariant(itemId, variantIdx) {
+      selectedVariantIndex[itemId] = variantIdx;
+      renderMenu();
+    }
+
+    function selectItemSubOption(itemId, value) {
+      selectedSubOption[itemId] = value;
+    }
+
+    // ==================== 7. "IL MIO TAVOLO" WISH-LIST LOGIC ====================
+    function findItemById(catId, itemId) {
+      const cat = MENU_CATEGORIES.find(c => c.id === catId);
+      if (!cat) return null;
+      return cat.items.find(i => i.id === itemId);
+    }
+
+    function addToCart(catId, itemId) {
+      const item = findItemById(catId, itemId);
+      if (!item) return;
+
+      let price = item.price;
+      let variantLabel = '';
+
+      if (item.variants && item.variants.length > 0) {
+        const idx = selectedVariantIndex[item.id] ?? 0;
+        price = item.variants[idx].price;
+        variantLabel = item.variants[idx].label;
+      } else if (item.subOptions && item.subOptions.length > 0) {
+        variantLabel = selectedSubOption[item.id] || item.subOptions[0];
+      }
+
+      const cartKey = `${item.id}__${variantLabel}`;
+      const existing = cart.find(c => c.key === cartKey);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key: cartKey,
+          itemId: item.id,
+          name: item.name,
+          variantLabel,
+          price,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      renderMenu();
+      showToast(`+1 ${item.name}${variantLabel ? ` (${variantLabel})` : ''}`);
+    }
+
+    function updateCartItemQty(cartKey, delta) {
+      const idx = cart.findIndex(c => c.key === cartKey);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+
+      updateCartUI();
+      renderMenu();
+    }
+
+    function updateCovers(delta) {
+      covers = Math.max(0, covers + delta);
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = [];
+      covers = 0;
+      document.getElementById('orderNotes').value = '';
+      updateCartUI();
+      renderMenu();
+      closeModal('tableOrderModal');
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, c) => sum + c.qty, 0);
+      const itemsSubtotal = cart.reduce((sum, c) => sum + (c.price * c.qty), 0);
+      const coversTotal = covers * COVER_PRICE;
+      const grandTotal = itemsSubtotal + coversTotal;
+
+      // Update Floating Bottom Bar
+      const floatingBar = document.getElementById('floatingCartBar');
+      document.getElementById('cartCountBadge').textContent = totalQty;
+      document.getElementById('cartTotalPreview').textContent = formatEuro(grandTotal);
+
+      if (totalQty > 0 || covers > 0) {
+        floatingBar.classList.remove('translate-y-24', 'opacity-0');
+      } else {
+        floatingBar.classList.add('translate-y-24', 'opacity-0');
+      }
+
+      // Update Order Modal Contents
+      const listEl = document.getElementById('cartItemsList');
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-8 px-4 rounded-2xl border border-dashed border-zinc-800 text-zinc-500 text-xs">
+            Nessun piatto o drink selezionato.<br/>Tocca <strong>+ Aggiungi</strong> accanto alle voci del menu.
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = cart.map(item => `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-zinc-950/90 border border-zinc-800/90">
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-xs sm:text-sm text-zinc-100 truncate">
+                ${item.name}
+              </div>
+              <div class="text-[11px] text-amber-400/90">
+                ${item.variantLabel ? `${item.variantLabel} • ` : ''}${formatEuro(item.price)} cad.
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                onclick="updateCartItemQty('${item.key}', -1)"
+                class="w-7 h-7 rounded-lg bg-zinc-800 text-zinc-200 hover:bg-zinc-700 flex items-center justify-center font-bold cursor-pointer"
+              >-</button>
+              <span class="w-5 text-center text-xs font-extrabold text-white">${item.qty}</span>
+              <button
+                onclick="updateCartItemQty('${item.key}', 1)"
+                class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 flex items-center justify-center font-bold cursor-pointer"
+              >+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('coversCount').textContent = covers;
+      document.getElementById('modalSubtotal').textContent = formatEuro(itemsSubtotal);
+      document.getElementById('modalCoversLabel').textContent = `Coperto (${covers} ${covers === 1 ? 'pers.' : 'pers.'})`;
+      document.getElementById('modalCoversTotal').textContent = formatEuro(coversTotal);
+      document.getElementById('modalGrandTotal').textContent = formatEuro(grandTotal);
+    }
+
+    function toggleWaiterView() {
+      const itemsSubtotal = cart.reduce((sum, c) => sum + (c.price * c.qty), 0);
+      const coversTotal = covers * COVER_PRICE;
+      const grandTotal = itemsSubtotal + coversTotal;
+
+      const checklistEl = document.getElementById('waiterChecklist');
+      let rows = cart.map(item => `
+        <div class="flex items-start justify-between gap-2 py-2 border-b border-zinc-200">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded bg-zinc-900 text-amber-400 font-black text-sm mr-1.5">${item.qty}x</span>
+            <span class="text-zinc-900 font-extrabold">${item.name}</span>
+            ${item.variantLabel ? `<span class="block text-xs text-zinc-600 ml-9">Formato/Variante: ${item.variantLabel}</span>` : ''}
+          </div>
+          <span class="text-zinc-700 font-bold text-sm shrink-0">${formatEuro(item.price * item.qty)}</span>
+        </div>
+      `).join('');
+
+      if (covers > 0) {
+        rows += `
+          <div class="flex items-center justify-between py-2 border-b border-zinc-200 text-sm text-zinc-700">
+            <span>Coperti (${covers} pers. × € 1,50)</span>
+            <span class="font-bold">${formatEuro(coversTotal)}</span>
+          </div>
+        `;
+      }
+
+      if (!rows) {
+        rows = `<p class="text-sm text-zinc-500 py-4 text-center">Nessun articolo selezionato.</p>`;
+      }
+
+      checklistEl.innerHTML = rows;
+
+      const notesVal = document.getElementById('orderNotes').value.trim();
+      const notesBox = document.getElementById('waiterNotesBox');
+      if (notesVal) {
+        document.getElementById('waiterNotesText').textContent = notesVal;
+        notesBox.classList.remove('hidden');
+      } else {
+        notesBox.classList.add('hidden');
+      }
+
+      document.getElementById('waiterGrandTotal').textContent = formatEuro(grandTotal);
+
+      closeModal('tableOrderModal');
+      openModal('waiterViewModal');
+    }
+
+    // ==================== 8. SEARCH & LANGUAGE TOGGLE ====================
+    function handleSearch(val) {
+      searchQuery = val;
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (val.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderMenu();
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderMenu();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'it' ? 'en' : 'it';
+      const dict = I18N[currentLang];
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.setAttribute('placeholder', dict[key]);
+      });
+
+      renderCategoryTabs();
+      renderMenu();
+      showToast(currentLang === 'en' ? 'Language: English' : 'Lingua: Italiano');
+    }
+
+    // ==================== 9. MODALS & QR CODE GENERATOR ====================
+    let qrGenerated = false;
+
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      if (modalId === 'qrModal' && !qrGenerated) {
+        generateTableQRCode();
+      }
+      lucide.createIcons();
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(event, modalId) {
+      if (event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    function generateTableQRCode() {
+      const qrContainer = document.getElementById('qrcodeCanvas');
+      qrContainer.innerHTML = '';
+      const currentUrl = window.location.href.startsWith('http')
+        ? window.location.href
+        : 'https://civico32-arianoirpino.menu';
+
+      new QRCode(qrContainer, {
+        text: currentUrl,
+        width: 190,
+        height: 190,
+        colorDark: '#09090b',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+      qrGenerated = true;
+    }
+
+    function downloadQRCode() {
+      const img = document.querySelector('#qrcodeCanvas img');
+      const canvas = document.querySelector('#qrcodeCanvas canvas');
+      const dataUrl = img && img.src ? img.src : (canvas ? canvas.toDataURL('image/png') : null);
+
+      if (!dataUrl) {
+        showToast('Impossibile generare il file PNG');
+        return;
+      }
+
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = 'QR_Menu_CIVICO32_ArianoIrpino.png';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('QR Code scaricato!');
+    }
+
+    // ==================== 10. SCROLL SPY FOR STICKY TABS ====================
+    function setupScrollSpy() {
+      window.addEventListener('scroll', () => {
+        if (searchQuery.trim().length > 0) return;
+
+        const sections = document.querySelectorAll('[data-category-section]');
+        const offset = 130;
+        let current = activeCategoryId;
+
+        sections.forEach(sec => {
+          const top = sec.offsetTop - offset;
+          if (window.scrollY >= top) {
+            current = sec.getAttribute('data-category-section');
+          }
+        });
+
+        if (current && current !== activeCategoryId) {
+          activeCategoryId = current;
+          renderCategoryTabs();
+          const activeTab = document.querySelector(`[data-cat-tab="${current}"]`);
+          if (activeTab) {
+            activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
+        }
+      }, { passive: true });
+    }
+
+    // ==================== 11. INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryTabs();
+      renderMenu();
+      updateCartUI();
+      setupScrollSpy();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
